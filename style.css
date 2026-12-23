@@ -1,11 +1,6 @@
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#f3ebe8,#13171f);
-  --card:light-dark(#fffdfb,#1c222d);
-  --line:light-dark(#e6dcd6,#2a3140);
-  --ink:light-dark(#1b293f,#f3eee6);
-  --soft:light-dark(#5b6475,#a9b0bd);
-  --red:light-dark(#b83328,#ec6a54);
+  --bezel:#1b293f;--bg:#f3ebe8;--card:#fffdfb;--line:#e6dcd6;--ink:#1b293f;--soft:#5b6475;--red:#b83328;
   --serif:"New York",ui-serif,Georgia,serif;
 }
 *{box-sizing:border-box}
@@ -36,7 +31,7 @@ h1 em{color:var(--red)}
 /* Screens */
 .screens{display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,3vw,36px);max-width:1080px;margin:72px auto 0;padding:0 24px}
 .screens figure{margin:0;flex:0 1 300px}
-.screens img{border-radius:clamp(18px,3.4vw,40px);box-shadow:0 0 0 6px light-dark(#1b293f,#000),0 24px 60px -18px rgba(27,41,63,.45)}
+.screens img{border-radius:clamp(18px,3.4vw,40px);box-shadow:0 0 0 6px var(--bezel),0 24px 60px -18px rgba(27,41,63,.45)}
 .screens figure:nth-child(2){margin-top:48px}
 .screens figcaption{text-align:center;margin-top:20px;font:600 16px/1.3 var(--serif)}
 
@@ -89,3 +84,5 @@ footer a{color:var(--soft)}
   .top nav{gap:16px}
 }
 .faq{margin-top:40px}
+
+@media (prefers-color-scheme:dark){:root{--bg:#13171f;--card:#1c222d;--line:#2a3140;--ink:#f3eee6;--soft:#a9b0bd;--red:#ec6a54;--bezel:#000}}
