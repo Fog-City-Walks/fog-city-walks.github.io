@@ -115,7 +115,7 @@ footer a{color:var(--soft)}
 .tour-facts dt{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 .tour-facts dd{margin:2px 0 0;font-weight:600}
 .cta{text-align:center;margin:36px 0 0}
-.cta a.pill{text-decoration:none}
+a.pill{text-decoration:none}
 .cta-note{color:var(--soft);font-size:15px;margin:10px 0 0}
 .stops{list-style:none;padding:0;margin:0}
 .stop{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
