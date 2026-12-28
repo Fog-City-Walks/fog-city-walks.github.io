@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Walk the Haight from anywhere: a virtual audio tour of San Francisco · Fog City Walks</title>
+<meta name="description" content="Start at the most photographed row of houses in America, then follow the footsteps of the 1960s counterculture down Haight Street to the drum circles of Hippie Hill. Listen in your browser as the walk moves along the map.">
+<link rel="canonical" href="https://fog-city-walks.github.io/walk/haight/">
+<meta property="og:title" content="Walk the Haight from anywhere"><meta property="og:description" content="A virtual audio walk from the Painted Ladies to Hippie Hill. Free, in your browser."><meta property="og:type" content="website"><meta property="og:url" content="https://fog-city-walks.github.io/walk/haight/"><meta property="og:image" content="https://fog-city-walks.github.io/walk/haight/img/tour-haight.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6850020245">
+<meta name="theme-color" content="#f3ebe8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13171f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../img/icon.png?v=2"><link rel="apple-touch-icon" href="../../img/icon.png?v=2">
+<link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="walk.css">
+<script type="module" src="app.js" onerror="document.getElementById('start').textContent='Couldn\u2019t load the walk. Reload to try again'"></script></head>
+<body data-state="ready">
+<header class="top">
+  <a class="brand" href="../../"><img src="../../img/icon.png?v=2" alt="" width="32" height="32">Fog City Walks</a>
+  <a class="get" href="https://apps.apple.com/app/id6850020245">Get the app</a>
+</header>
+<main>
+  <section class="stage" aria-label="Map of the walk">
+    <div id="map"></div>
+    <p class="map-note" id="map-note" hidden>The map can't load here, but the walk still plays.</p>
+    <button class="recentre" id="recentre" type="button" hidden>Follow the walk</button>
+    <div class="cover" id="intro">
+      <h1>Walk the Haight from anywhere</h1>
+      <p>From the Painted Ladies to Hippie Hill in 6 stops. Press start, and the stories play as you reach each place on the map.</p>
+      <button class="primary" id="start" type="button" disabled>Start walking</button>
+      <p class="small">Free, with sound</p>
+    </div>
+    <div class="cover" id="outro" hidden>
+      <h2>Now walk it for real</h2>
+      <p>In the app, stories start as you arrive, with your phone in your pocket. The Haight tour is free, and there are 19 more.</p>
+      <a class="primary" href="https://apps.apple.com/app/id6850020245">Get Fog City Walks</a>
+      <button class="link" id="again" type="button">Walk it again</button>
+    </div>
+  </section>
+  <aside class="panel">
+    <div class="scroll" id="scroll">
+      <article id="now">
+        <figure id="picture"></figure>
+        <p class="kind" id="kind"></p>
+        <h2 id="title" tabindex="-1"></h2>
+        <div id="script"></div>
+        <p class="pitch">In San Francisco? <a href="https://apps.apple.com/app/id6850020245">Take this walk with the app</a>. It's free.</p>
+      </article>
+      <nav aria-labelledby="stops-title"><h2 id="stops-title">On this walk</h2><ol id="stops"></ol></nav>
+      <p class="fine">Your browser loads the map from <a href="https://openfreemap.org">OpenFreeMap</a>. <a href="../../privacy/">Privacy</a> · <a href="../../tours/">All tours</a></p>
+    </div>
+    <div class="player" aria-label="Player" role="group">
+      <p class="status" id="status" aria-live="polite">Ready when you are</p>
+      <div class="scrub"><input id="seek" type="range" min="0" max="1" step="any" value="0" aria-label="Position in the story" disabled><span id="time"></span></div>
+      <div class="controls">
+        <button id="back" type="button" aria-label="Back 15 seconds" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7.5 7.5 0 1 1-7.4 6.3"/><path d="M12.5 1.8 9 5l3.5 3.2"/></svg></button>
+        <button id="toggle" class="play" type="button" aria-label="Play" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.2v13.6L19 12z"/><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+        <button id="skip" type="button" class="skip" disabled>Skip</button>
+        <select id="speed" aria-label="Walking pace between stories"><option value="1">Real pace</option><option value="5">5× pace</option><option value="20" selected>20× pace</option></select>
+      </div>
+    </div>
+  </aside>
+</main>
+<noscript><p class="noscript">This walk needs JavaScript. You can read about it on the <a href="../../tours/haight/">Haight tour page</a>.</p></noscript>
+</body></html>
