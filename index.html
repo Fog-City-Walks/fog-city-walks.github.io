@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fog City Walks: San Francisco audio walking tours</title><meta name="description" content="Self-guided audio walking tours of San Francisco for iPhone. Stories start as you arrive.">
+<title>Fog City Walks: San Francisco audio walking tours</title><meta name="description" content="Self-guided audio walking tours of San Francisco for iPhone. Stories start as you arrive."><link rel="canonical" href="https://fog-city-walks.github.io/">
+<meta property="og:title" content="Fog City Walks: walk San Francisco with a storyteller"><meta property="og:description" content="Self-guided audio walking tours of San Francisco for iPhone. Stories start as you arrive."><meta property="og:type" content="website"><meta property="og:url" content="https://fog-city-walks.github.io/">
+<meta property="og:image" content="https://fog-city-walks.github.io/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#a6d1e6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e2f40" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="./img/icon.png?v=2"><link rel="apple-touch-icon" href="./img/icon.png?v=2">
-<link rel="stylesheet" href="./style.css?v=7"><style>
+<link rel="stylesheet" href="./style.css?v=13"><style>
 .hero{position:relative;z-index:2;min-height:clamp(560px,calc(100svh - 128px),700px);display:grid;grid-template-columns:minmax(0,min(470px,37vw)) minmax(0,1fr);column-gap:clamp(24px,3.4vw,52px);grid-template-rows:auto 1fr;pointer-events:none}
 .hero>*{pointer-events:auto}
 .copy,.pick{position:relative;z-index:2}
@@ -33,14 +35,14 @@ h1{font-size:clamp(50px,5.5vw,82px);line-height:.92}
 #city{position:absolute;right:12px;top:12px;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--paper);color:var(--ink);font:600 16px B,sans-serif;cursor:pointer;box-shadow:0 2px 10px #0c263340}#city[hidden],#hint[hidden]{display:none}
 .pick{grid-column:1;align-self:end;padding-block:22px 28px}
 .pick label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
-.pick output{font:700 27px/1 BC,sans-serif}
+.pick output{white-space:nowrap;font:700 27px/1 BC,sans-serif}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--ink)}
 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--ink)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:#c0362c;border:4px solid #fff;box-shadow:0 2px 6px #0005}
 input[type=range]::-moz-range-thumb{width:23px;height:23px;border-radius:50%;background:#c0362c;border:4px solid #fff;box-shadow:0 2px 6px #0005}
 .card{display:grid;grid-template-columns:148px 1fr;background:var(--paper);border-radius:10px;overflow:hidden;box-shadow:0 10px 28px #0c26332e;min-height:128px}
-.card img{width:100%;height:100%;object-fit:cover}
+.card{position:relative}.card .tag{left:8px;top:8px;font-size:15px}.card img{width:100%;height:100%;object-fit:cover}
 .card div{padding:13px 16px;align-self:center}
 .card h3{font-size:26px}.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
 .meta{color:var(--soft);font-size:15px;margin:5px 0 0}
@@ -49,7 +51,7 @@ input[type=range]::-moz-range-thumb{width:23px;height:23px;border-radius:50%;bac
 .how{background:var(--land);color:#fff;padding-top:clamp(48px,6vw,88px)}
 .how ol{list-style:none;margin:clamp(26px,3vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.4vw,56px)}
 .how li{display:flex;flex-direction:column}
-.how h3{font-size:clamp(27px,2.7vw,36px)}.how p{margin:10px 0 26px;max-width:25em}
+.how h3{font-size:clamp(27px,2.7vw,36px)}.copy p,.how p,.price p{text-wrap:balance}.how p{margin:10px 0 26px;max-width:25em}
 .ph{margin:auto auto 0;width:min(100%,300px);aspect-ratio:1/1.32;overflow:hidden;border:8px solid #13222c;border-bottom:0;border-radius:42px 42px 0 0;background:#13222c}
 .ph img{border-radius:34px 34px 0 0;width:100%}
 /* price */
@@ -69,29 +71,42 @@ input[type=range]::-moz-range-thumb{width:23px;height:23px;border-radius:50%;bac
 }
 #osm{position:absolute;left:14px;top:10px;font-size:12px;line-height:1.3;color:var(--ink);background:color-mix(in srgb,var(--paper) 72%,transparent);padding:2px 6px;border-radius:4px;text-decoration:none}#osm:hover{text-decoration:underline}
 .pick{padding-top:14px}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:8px}.card .acts button{padding:8px 0}
-.card .acts #play{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 11px;border-radius:20px;background:#c0362c;color:#fff;text-decoration:none;font-variant-numeric:tabular-nums}.card #play:hover{background:#a92c23}#play svg{width:16px;height:16px;fill:currentColor}.card .acts #play{min-width:165px}#play>*{pointer-events:none}
+#play>*{pointer-events:none}
 .how{padding-top:clamp(34px,4vw,56px)}.how h2,.price h2{font-size:clamp(34px,3.8vw,50px)}.how ol{margin-top:22px}.how h3{font-size:clamp(25px,2.1vw,30px)}.how p{margin:6px 0 20px}
 .how .ph{aspect-ratio:1/.98}.price{padding-block:clamp(36px,4.2vw,60px)}
+@media(max-width:900px){.pick{align-self:stretch}}@media(min-width:901px) and (max-width:1200px){.pick .long{display:none}.pick .short{display:inline}}
+@media(max-width:560px){.pick .long{display:none}.pick .short{display:inline}.pick output{font-size:24px}}@media(max-width:374px){.pick output{font-size:20px}}
 @media(max-width:560px){#hint{font-size:14px;padding:8px 10px;left:10px}.how .ph{aspect-ratio:1/1.2}}
-.card .acts{padding:0;margin-top:6px;gap:2px 12px;align-self:stretch}.card .acts #play{padding:0 12px 0 10px;gap:6px;font-size:15px}.card .acts #nx{font-size:15px}
+/* The card: photo and facts, then one row of buttons that fills the width. */
+.card .acts{grid-column:1/-1;align-self:stretch;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;padding:10px}
+.card{grid-template-rows:minmax(104px,1fr) auto}.card>img{height:0;min-height:100%}
+.card .acts button{display:inline-flex;justify-content:center;align-items:center;gap:7px;min-height:44px;padding:0 6px;border-radius:8px;font-size:15px;color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.card .acts button:hover{box-shadow:inset 0 0 0 1.5px currentColor}
+.card .acts button:disabled{box-shadow:none;color:var(--soft);cursor:default}
+.card .acts :is(#play,.play){background:#c0362c;color:#fff;box-shadow:none;font-variant-numeric:tabular-nums}.card .acts #play:hover{background:#a92c23;box-shadow:none}
+.acts svg{width:15px;height:15px;fill:currentColor}
+@media(max-width:389px){.card .acts button{font-size:14px;padding:0 4px;gap:5px}}@media(max-width:350px){.card .acts{grid-auto-flow:row}}
 @media(min-width:900px) and (max-height:800px){.hero h1{font-size:clamp(48px,4.7vw,62px)}.hero{min-height:max(560px,calc(100svh - 128px))}}
+/* The two offers: matching cards. The buttons are at the top of the page. */
+.price{gap:clamp(14px,2.4vw,34px)}.price>div{display:flex;flex-direction:column;align-items:flex-start;background:var(--paper);border-radius:12px;padding:clamp(20px,2.6vw,36px);box-shadow:0 10px 28px #0c26331f}
+.price h2{font-size:clamp(32px,3.2vw,44px)}.price p{margin:10px 0 0}
+@media(max-width:560px){.copy p,.how p,.price p{text-wrap:pretty}.price{padding-block:20px}.price>div{padding:18px 16px}.price p{margin:8px 0 0}}
 .how li:nth-child(3) .ph img{height:100%;object-fit:cover;object-position:bottom}
 </style></head><body>
 <div class="top">
 <header class="in"><a class="brand" href="./"><img src="./img/icon.png?v=2" alt="">Fog City Walks</a><nav><a href="./tours/">All walks</a><a href="./support/">Support</a></nav></header>
 <main class="hero in">
 <div class="copy"><h1>Walk San Francisco with a storyteller</h1><p>Twenty self-guided audio walks for iPhone. Put on your headphones, and each story starts as you arrive.</p>
-<div class="btns"><a class="go" href="https://apps.apple.com/app/id6850020245">Get it on the App Store</a><a class="go alt" href="walk/haight/">Try one in your browser</a></div></div>
+<div class="btns"><a class="badge" href="https://apps.apple.com/app/id6850020245"><picture><source srcset="./img/app-store-white.svg" media="(prefers-color-scheme: dark)"><img src="./img/app-store-black.svg" alt="Download on the App Store" width="150" height="50"></picture></a><a class="go alt" href="walk/haight/">Try one in your browser</a></div></div>
 <div class="map" id="map"><svg id="sv" role="img" aria-label="Map of San Francisco with the routes of all 20 walks"></svg><a id="osm" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><div id="pins"></div><p id="hint">Tap a photo to see its route</p><button id="city" hidden>Show the whole map</button></div>
-<div class="pick"><label for="t">How much time do you have?<output id="o" for="t"></output></label><input id="t" type="range" min="45" max="180" step="15" value="120"><div class="card" id="card"></div></div>
+<div class="pick"><label for="t"><span><span class="long">How much time do you have?</span><span class="short">How much time?</span></span><output id="o" for="t"></output></label><input id="t" type="range" min="45" max="180" step="15" value="120"><div class="card" id="card"></div></div>
 </main></div>
 <audio id="au" src="walk/haight/audio/haight-01-painted-ladies.m4a" preload="none"></audio>
 <section class="how in" id="how"><h2>Your phone stays in your pocket</h2><ol>
 <li><div><h3>Pick a walk</h3><p>Tell the app how long you have and where you want to start.</p></div><div class="ph"><img src="img/shot-1-home.jpg?v=2" alt="The list of walks in the app" width="650" height="1412" loading="lazy"></div></li>
 <li><div><h3>Start walking</h3><p>GPS knows when you reach a stop, and the story begins by itself.</p></div><div class="ph"><img src="img/shot-2-player.jpg?v=2" alt="The player with the route on a map" width="650" height="1412" loading="lazy"></div></li>
 <li><div><h3>Or stay on the sofa</h3><p>Play any stop from home and read along. Audio and photos work offline.</p></div><div class="ph"><img src="img/shot-3-transcript.jpg?v=2" alt="A story’s text with a photo of the stop" width="650" height="1412" loading="lazy"></div></li></ol></section>
-<section class="price in"><div><h2>The Haight is free</h2><p>Six stops from the Painted Ladies to Hippie Hill. The whole walk, not a sample.</p><a class="go" href="walk/haight/">Walk it in your browser</a></div><div><h2>One pass opens the rest</h2><p>Buy the SF Tours Pass once and all the other walks are yours. No subscription, no account, no ads.</p><a class="go" href="https://apps.apple.com/app/id6850020245">Get it on the App Store</a></div></section>
+<section class="price in"><div><h2>The Haight is free</h2><p>Six stops from the Painted Ladies to Hippie Hill. The whole walk, not a sample.</p></div><div><h2>One pass opens the rest</h2><p>Buy the SF Tours Pass once and all the other walks are yours. No subscription, no account, no ads.</p></div></section>
 <footer class="in"><span>Fog City Walks · Audio walking tours of San Francisco</span><nav><a href="./tours/">All walks</a><a href="./support/">Support</a><a href="./privacy/">Privacy</a><a href="mailto:fogcitywalks@gmail.com">Contact</a></nav></footer>
 <script src="walks.js?v=1"></script>
 <script>{
@@ -99,7 +114,7 @@ const D=WALKS;
 const $=i=>document.getElementById(i),T=D.tours,url=t=>`tours/${t.id}/`;
 const time=m=>[Math.floor(m/60)?Math.floor(m/60)+' h':'',m%60?m%60+' min':''].filter(Boolean).join(' ');
 const facts=t=>`${time(t.m)} · ${t.mi} mile${t.mi===1?"":"s"} · ${t.c} stops`;
-const L=[['w',95,330,'Pacific Ocean'],['w',900,150,'San Francisco Bay'],['p',250,655,'Golden Gate Park'],['',300,905,'The Sunset'],['',330,560,'The Richmond']];
+const L=[['w',95,330,'Pacific Ocean'],['w',900,150,'San Francisco Bay'],['p',250,655,'Golden Gate Park'],['',300,790,'The Sunset'],['',330,560,'The Richmond']];
 const at=(x,y,h,c='')=>`<g class="${c}" transform="translate(${x} ${y})"><g class="k">${h}</g></g>`;
 const V=$('sv');V.innerHTML=`<path class="f" d="${D.other}" fill="var(--far)" fill-rule="evenodd"/><path class="f" d="${D.city}" fill="var(--city)" fill-rule="evenodd"/><path class="f" d="${D.park}" fill="var(--park)"/><path class="f" d="${D.lake}" fill="var(--bay)"/><path class="s1" d="${D.small}"/><path class="s2" d="${D.big}"/>
 <g id="br" stroke="#c0362c"><path d="M418 268L399 24" stroke-width="5"/><path d="M405 225h20M397 120h20" stroke-width="6"/></g>`
@@ -130,12 +145,16 @@ const ic=()=>{const b=$('play');if(!b)return;if(!b.firstChild)b.innerHTML='<svg 
  set(b.querySelector('path'),'d',A.paused?'M6 3l16 9-16 9z':'M5 4h5v16H5zM14 4h5v16h-5z');
  const w=A.paused?(A.currentTime>0&&!A.ended?'Keep listening':'Hear the first stop'):'Pause, '+mm(A.currentTime),t=b.lastChild;if(t.textContent!==w)t.textContent=w};A.onplay=A.onpause=A.onended=A.ontimeupdate=ic;const G=[...V.querySelectorAll('g[data-i]')];
 const fits=()=>T.map((t,i)=>i).filter(i=>T[i].m<=+$('t').value);
+const card=t=>`${t.free?'<span class="tag">Free</span>':''}<img src="img/tours/${t.id}.jpg" alt=""><div><h3><a href="${url(t)}">${t.n}</a></h3><p class="meta">${facts(t)}</p></div><div class="acts">${t.free?`<button id="play"></button>`:""}<button id="nx">Show me another</button></div>`;
+/* The card is as tall as the tallest walk needs, so nothing below it moves while sliding. */
+function steady(){const c=$('card'),g=c.cloneNode();g.removeAttribute('id');g.style.cssText=`position:absolute;visibility:hidden;min-height:0;width:${c.offsetWidth}px`;c.after(g);let h=0;
+ for(const t of T){g.innerHTML=card(t).replace(/ id="\w+"/g,m=>m==' id="play"'?' class="play"':'');const b=g.querySelector('.play');if(b)b.innerHTML='<svg></svg><span>Hear the first stop</span>';h=Math.max(h,g.offsetHeight)}g.remove();c.style.minHeight=h+'px'}
 function show(i){cur=i;const t=T[i];G.forEach((g,k)=>g.classList.toggle('on',k===i));N.forEach((g,k)=>g.classList.toggle('on',k===i));V.append(G[i]);
- $('card').innerHTML=`<img src="img/tours/${t.id}.jpg" alt=""><div><h3><a href="${url(t)}">${t.n}</a></h3><p class="meta">${facts(t)}${t.free?' · Free':''}</p><div class="acts">${t.free?`<button id="play"></button>`:""}<button id="nx">Show me another</button></div></div>`;if(t.free){$("play").onclick=()=>A.paused?A.play():A.pause();ic()}else A.pause();
+ $('card').innerHTML=card(t);if(t.free){$("play").onclick=()=>A.paused?A.play():A.pause();ic()}else A.pause();
  $('nx').onclick=()=>{const f=fits();show(f[(f.indexOf(cur)+1)%f.length]);fly(true);$('nx').focus()}}
-function slide(){const f=fits();$('o').textContent=`${time(+$('t').value)}: ${f.length===20?'all 20 walks':f.length===1?'1 walk':f.length+' walks'}`;$('t').setAttribute('aria-valuetext',$('o').textContent);N.forEach((g,k)=>g.classList.toggle('no',!f.includes(k)));if(!f.includes(cur))show(f[0])}
-const pick=i=>{if(T[i].m>+$('t').value)$('t').value=T[i].m;show(i);slide();fly(true)};N.forEach((e,i)=>e.onclick=()=>pick(i));G.forEach(g=>g.querySelector('.hit').addEventListener('click',()=>pick(+g.dataset.i)));
-$('t').addEventListener('input',()=>{slide();if(zoom)fly(false)});$('city').onclick=()=>fly(false);show(0);slide();fly(false);new ResizeObserver(()=>{cancelAnimationFrame(raf);put(box());names();if(!zoom)pins()}).observe($('map'));
+function slide(){const f=fits();$('o').textContent=`${time(+$('t').value)}: ${f.length===20?'all 20 walks':f.length===1?'1 walk':f.length+' walks'}`;$('t').setAttribute('aria-valuetext',$('o').textContent);N.forEach((g,k)=>g.classList.toggle('no',!f.includes(k)));if(!f.includes(cur))show(f[0]);const n=$('nx');n.disabled=f.length<2;n.textContent=n.disabled?'The only one this short':'Show me another'}
+const pick=i=>{if(T[i].m>+$('t').value)$('t').value=T[i].m;show(i);slide();fly(true);$('city').focus({preventScroll:true})};N.forEach((e,i)=>e.onclick=()=>pick(i));G.forEach(g=>g.querySelector('.hit').addEventListener('click',()=>pick(+g.dataset.i)));
+$('t').addEventListener('input',()=>{slide();if(zoom)fly(false)});$('city').onclick=()=>{fly(false);N[cur].focus({preventScroll:true})};show(0);slide();steady();document.fonts.ready.then(steady);fly(false);new ResizeObserver(()=>{steady();cancelAnimationFrame(raf);put(box());names();if(!zoom)pins()}).observe($('map'));
 if(location.hash==='#z')fly(true);
 
 }</script>
