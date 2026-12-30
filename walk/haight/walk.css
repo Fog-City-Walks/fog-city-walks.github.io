@@ -1,16 +1,21 @@
 /* Same colours and type as the main site's style.css. */
+@font-face{font-family:BC;font-weight:600;src:url(../../fonts/BarlowCondensed-600.woff2);font-display:swap}
+@font-face{font-family:BC;font-weight:700;src:url(../../fonts/BarlowCondensed-700.woff2);font-display:swap}
+@font-face{font-family:B;font-weight:400;src:url(../../fonts/Barlow-400.woff2);font-display:swap}
+@font-face{font-family:B;font-weight:600;src:url(../../fonts/Barlow-600.woff2);font-display:swap}
 :root{
-  color-scheme:light dark;
-  --bg:#f3ebe8;--card:#fffdfb;--line:#e6dcd6;--ink:#1b293f;--soft:#5b6475;--red:#b83328;--on-red:#fff;
-  --serif:"New York",ui-serif,Georgia,serif;
+  color-scheme:light dark;--g:40px;
+  --bg:#a6d1e6;--card:#fff;--line:#d5dfe4;--ink:#13222c;--soft:#46565f;--red:#c0362c;--on-red:#fff;--link:#a92c23;--btn:#13222c;--on-btn:#fff;
+  --head:BC,"Arial Narrow",sans-serif;--sans:B,system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root{--bg:#13171f;--card:#1c222d;--line:#2a3140;--ink:#f3eee6;--soft:#a9b0bd;--red:#ec6a54;--on-red:#13171f}}
+@media (prefers-color-scheme:dark){:root{--bg:#0e2f40;--card:#0b1d28;--line:#25404f;--ink:#f1f6f8;--soft:#a9bcc6;--link:#ff9a8a;--btn:#fff;--on-btn:#13222c}}
+@media (max-width:700px){:root{--g:20px}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 html,body{height:100%}
-body{margin:0;display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,system-ui,sans-serif}
-a{color:var(--red);text-underline-offset:3px}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--sans)}
+a{color:var(--link);text-underline-offset:3px}
 img,svg{display:block;max-width:100%}
 button,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -18,10 +23,17 @@ button:disabled,input:disabled{cursor:default;opacity:.4}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 h2:focus{outline:none}
 
-.top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(20px,env(safe-area-inset-right)) 10px max(20px,env(safe-area-inset-left))}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 18px/1 var(--serif);white-space:nowrap}
+.top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px max(var(--g),env(safe-area-inset-right)) 15px max(var(--g),env(safe-area-inset-left))}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 25px/1 var(--head);white-space:nowrap}
 .brand img{border-radius:8px}
-.get{padding:9px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;line-height:1.3;text-decoration:none;white-space:nowrap}
+.links{display:flex;align-items:center;gap:clamp(14px,2vw,28px);padding:0}
+.links a:not(.get){color:inherit;font-weight:600;font-size:16px;text-decoration:none}.links a:not(.get):hover{text-decoration:underline;text-underline-offset:5px}
+.get{padding:9px 18px;border-radius:8px;background:var(--btn);color:var(--on-btn);font-weight:600;font-size:15px;line-height:1.3;text-decoration:none;white-space:nowrap}
+
+/* Pages fade into each other while the header stays put. */
+@view-transition{navigation:auto}
+.top{view-transition-name:site-header}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 
 main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,430px)}
 .stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:var(--line)}
@@ -29,14 +41,16 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .map-note{position:absolute;left:16px;top:16px;margin:0;padding:8px 14px;border-radius:12px;background:var(--card);font-size:15px}
 .recentre{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);padding:10px 20px;border:0;border-radius:999px;background:var(--card);font-weight:600;font-size:15px;box-shadow:0 4px 18px rgba(20,28,44,.25)}
 
-/* Start and finish: fog over the map. */
-.cover{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:clamp(20px,5vw,64px);
-  background:linear-gradient(to top,var(--bg) 12%,color-mix(in srgb,var(--bg) 88%,transparent) 45%,transparent 95%)}
-.cover h1,.cover h2{font:700 clamp(32px,5vw,64px)/1.04 var(--serif);letter-spacing:-.01em;margin:0;max-width:11em;text-wrap:balance}
-.cover p{margin:14px 0 22px;max-width:32em;font-size:clamp(16px,1.6vw,20px);line-height:1.5}
+/* Before the start and after the finish, the panel holds the headline and button instead of a story,
+   and the map shows the whole route. It can't be moved until the walk starts. */
+.cover{display:flex;flex-direction:column;align-items:flex-start;padding:20px 0 4px}
+:is([data-state=ready],[data-state=done]) :is(.kind,#title,#script,.pitch,.player){display:none}
+:is([data-state=ready],[data-state=done]) .maplibregl-canvas-container{pointer-events:none}
+.cover h1,.cover h2{font:700 clamp(38px,3.4vw,48px)/.96 var(--head);margin:0;max-width:11em;text-wrap:balance}
+.cover p{margin:10px 0 18px;font-size:17px;line-height:1.45}
 /* The line under a button is centred on it. */
 .go{display:flex;flex-direction:column;align-items:center;text-align:center}
-.primary{display:inline-block;padding:14px 30px;border:0;border-radius:999px;background:var(--red);color:var(--on-red);font-weight:700;font-size:18px;line-height:1.3;text-decoration:none}
+.primary{display:inline-block;padding:14px 26px;border:0;border-radius:8px;background:var(--red);color:var(--on-red);font-weight:700;font-size:18px;line-height:1.3;text-decoration:none}
 .link{margin-top:10px;padding:8px 0;border:0;background:none;text-decoration:underline;text-underline-offset:3px}
 
 .panel{display:flex;flex-direction:column;min-height:0;background:var(--card);border-left:1px solid var(--line)}
@@ -48,19 +62,19 @@ figure svg{width:100%;height:auto;padding:20px 24px 4px}
 figcaption{padding:7px 24px 0;font-size:13px;line-height:1.4;color:var(--soft)}
 figcaption a{color:inherit}
 .kind{margin:18px 0 0;color:var(--soft);font-size:15px}
-article h2{font:700 28px/1.15 var(--serif);margin:2px 0 12px;text-wrap:balance}
+article h2{font:700 34px/1 var(--head);margin:2px 0 12px;text-wrap:balance}
 #script p{margin:0 0 14px}
 .pitch{margin:22px 0 0;padding:14px 0 0;border-top:1px solid var(--line);font-size:16px}
-nav{padding:26px 24px 0}
-nav h2{font:700 20px/1.2 var(--serif);margin:0 0 8px}
+.walk-stops{padding:26px 24px 0}
+.walk-stops h2{font:700 27px/1 var(--head);margin:0 0 8px}
 ol{list-style:none;margin:0;padding:0}
 #stops button{display:flex;align-items:center;gap:14px;width:100%;padding:9px 0;border:0;background:none;text-align:left;line-height:1.35}
 #stops button:hover .name{text-decoration:underline;text-underline-offset:3px}
-#stops .dot{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--red);color:var(--red);font-weight:700;font-size:14px;line-height:1}
+#stops .dot{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--link);color:var(--link);font-weight:700;font-size:14px;line-height:1}
 .binoculars{width:16px;height:16px}
 #stops button{min-height:44px}
 #stops .clip{color:var(--soft);font-size:15px}
-#stops .heard .dot{background:var(--red);color:var(--on-red)}
+#stops .heard .dot{background:var(--red);border-color:var(--red);color:var(--on-red)}
 #stops [aria-current] .name{font-weight:700;color:var(--ink)}
 .fine{margin:24px 24px 28px;font-size:13px;color:var(--soft)}
 .fine a{color:inherit}
@@ -72,7 +86,7 @@ ol{list-style:none;margin:0;padding:0}
 #time{min-width:5.6em;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--soft)}
 .controls{display:flex;align-items:center;gap:8px}
 .controls button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none}
-.controls svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.controls svg{pointer-events:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .controls .play{width:52px;height:52px;background:var(--red);color:var(--on-red)}
 .play svg{fill:currentColor;stroke:none}
 .i-pause,.playing .i-play{display:none}
@@ -80,8 +94,9 @@ ol{list-style:none;margin:0;padding:0}
 .controls .skip{width:auto;padding:0 14px;border-radius:999px;font-weight:600;white-space:nowrap}
 #speed{margin-left:auto;min-width:0;height:40px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:16px}
 
+@media (max-width:620px){.links a:not(.get){display:none}}
 /* On the map */
-.pin{display:grid;place-items:center;width:32px;height:32px;padding:0;border:2.5px solid var(--red);border-radius:50%;background:var(--card);color:var(--red);font:700 15px/1 -apple-system,system-ui,sans-serif;box-shadow:0 2px 8px rgba(20,28,44,.3)}
+.pin{display:grid;place-items:center;width:32px;height:32px;padding:0;border:2.5px solid var(--link);border-radius:50%;background:var(--card);color:var(--link);font:700 15px/1 var(--sans);box-shadow:0 2px 8px rgba(20,28,44,.3)}
 .pin.heard{background:var(--red);color:var(--on-red)}
 .pin.clip{width:28px;height:28px}
 .walker{width:26px;height:26px;border-radius:50%;background:var(--ink);border:4px solid var(--card);box-shadow:0 2px 10px rgba(20,28,44,.45);pointer-events:none}
@@ -98,11 +113,13 @@ ol{list-style:none;margin:0;padding:0}
 
 @media (max-width:820px){
   main{grid-template-columns:minmax(0,1fr);grid-template-rows:38% minmax(0,1fr)}
-  [data-state=ready] main,[data-state=done] main{grid-template-rows:minmax(0,1fr) 0}
-  [data-state=ready] .panel,[data-state=done] .panel{visibility:hidden}
+  :is([data-state=ready],[data-state=done]) main{grid-template-rows:minmax(0,1fr) auto}
+  :is([data-state=ready],[data-state=done]) :is(#picture,.walk-stops,.fine){display:none}
+  .cover h2{order:0}
+  .cover{order:1;padding:18px 0 max(22px,env(safe-area-inset-bottom))}
   .panel{border-left:0;border-top:1px solid var(--line)}
   .recentre{bottom:14px}
-  article,nav{padding-left:18px;padding-right:18px}
+  article,.walk-stops{padding-left:18px;padding-right:18px}
   figcaption{padding-left:18px;padding-right:18px}
   figure img{aspect-ratio:16/9}
   .player{padding-left:18px;padding-right:18px}
@@ -113,21 +130,20 @@ ol{list-style:none;margin:0;padding:0}
   article{display:flex;flex-direction:column}
   article>*{order:3}
   .kind{order:1;margin-top:12px}
-  article h2{order:1;font-size:24px;margin-bottom:10px}
+  article h2{order:1;font-size:29px;margin-bottom:10px}
   figure{order:2;margin:0 -18px 14px}
   figure svg{padding:6px 18px 0}
 }
 @media (max-width:820px) and (orientation:landscape){main{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr)}
-  [data-state=ready] main,[data-state=done] main{grid-template-columns:1fr 0;grid-template-rows:minmax(0,1fr)}}
+  :is([data-state=ready],[data-state=done]) main{grid-template-columns:3fr 2fr;grid-template-rows:minmax(0,1fr)}}
 /* A phone on its side. */
 @media (max-height:500px){
   .top{padding-top:6px;padding-bottom:6px}
   .get{padding:6px 16px}
-  .cover{padding:16px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
   .cover h1,.cover h2{font-size:28px}
   .cover p{margin:8px 0 14px;font-size:16px;line-height:1.4}
   .primary{padding:11px 26px}
-  article,nav{padding-left:18px;padding-right:18px}
+  article,.walk-stops{padding-left:18px;padding-right:18px}
   figcaption{padding-left:18px;padding-right:18px}
   .player{padding:8px 18px}
   .controls .play{width:44px;height:44px}

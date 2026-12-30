@@ -5,45 +5,45 @@
 <link rel="canonical" href="https://fog-city-walks.github.io/walk/haight/">
 <meta property="og:title" content="Walk the Haight from anywhere"><meta property="og:description" content="A virtual audio walk from the Painted Ladies to Hippie Hill. Free, in your browser."><meta property="og:type" content="website"><meta property="og:url" content="https://fog-city-walks.github.io/walk/haight/"><meta property="og:image" content="https://fog-city-walks.github.io/walk/haight/img/tour-haight.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6850020245">
-<meta name="theme-color" content="#f3ebe8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13171f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#a6d1e6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e2f40" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../img/icon.png?v=2"><link rel="apple-touch-icon" href="../../img/icon.png?v=2">
-<link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="walk.css">
+<link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="walk.css?v=9">
 <script type="module" src="app.js" onerror="document.getElementById('start').textContent='Couldn\u2019t load the walk. Reload to try again'"></script></head>
 <body data-state="ready">
 <header class="top">
-  <a class="brand" href="../../"><img src="../../img/icon.png?v=2" alt="" width="32" height="32">Fog City Walks</a>
-  <a class="get" href="https://apps.apple.com/app/id6850020245">Get the app</a>
+  <a class="brand" href="../../"><img src="../../img/icon.png?v=2" alt="" width="34" height="34">Fog City Walks</a>
+  <nav class="links"><a href="../../tours/">All walks</a><a href="../../support/">Support</a>  <a class="get" href="https://apps.apple.com/app/id6850020245">Get the app</a></nav>
 </header>
 <main>
   <section class="stage" aria-label="Map of the walk">
     <div id="map"></div>
     <p class="map-note" id="map-note" hidden>The map can't load here, but the walk still plays.</p>
     <button class="recentre" id="recentre" type="button" hidden>Follow the walk</button>
-    <div class="cover" id="intro">
-      <h1>Walk the Haight from anywhere</h1>
-      <p>From the Painted Ladies to Hippie Hill in 6 stops. Press start, and the stories play as you reach each place on the map.</p>
-      <button class="primary" id="start" type="button" disabled>Start walking</button>
-    </div>
-    <div class="cover" id="outro" hidden>
-      <h2>Now walk it for real</h2>
-      <p>In the app, stories start as you arrive, with your phone in your pocket. The Haight tour is free, and there are 19 more.</p>
-      <div class="go">
-        <a class="primary" href="https://apps.apple.com/app/id6850020245">Get Fog City Walks</a>
-        <button class="link" id="again" type="button">Walk it again</button>
-      </div>
-    </div>
   </section>
   <aside class="panel">
     <div class="scroll" id="scroll">
       <article id="now">
         <figure id="picture"></figure>
+        <div class="cover" id="intro">
+          <h1>Walk the Haight from anywhere</h1>
+          <p>From the Painted Ladies to Hippie Hill in 6 stops. Press start, and the stories play as you reach each place on the map.</p>
+          <button class="primary" id="start" type="button" disabled>Start walking</button>
+        </div>
+        <div class="cover" id="outro" hidden>
+          <h2>Now walk it for real</h2>
+          <p>In the app, stories start as you arrive, with your phone in your pocket. The Haight tour is free, and there are 19 more.</p>
+          <div class="go">
+            <a class="primary" href="https://apps.apple.com/app/id6850020245">Get Fog City Walks</a>
+            <button class="link" id="again" type="button">Walk it again</button>
+          </div>
+        </div>
         <p class="kind" id="kind"></p>
         <h2 id="title" tabindex="-1"></h2>
         <div id="script"></div>
         <p class="pitch">In San Francisco? <a href="https://apps.apple.com/app/id6850020245">Take this walk with the app</a>. It's free.</p>
       </article>
-      <nav aria-labelledby="stops-title"><h2 id="stops-title">On this walk</h2><ol id="stops"></ol></nav>
-      <p class="fine">Your browser loads the map from <a href="https://openfreemap.org">OpenFreeMap</a>. <a href="../../privacy/">Privacy</a> · <a href="../../tours/">All tours</a></p>
+      <nav class="walk-stops" aria-labelledby="stops-title"><h2 id="stops-title">On this walk</h2><ol id="stops"></ol></nav>
+      <p class="fine">Your browser loads the map from <a href="https://openfreemap.org">OpenFreeMap</a>. <br><a href="../../tours/">All walks</a> · <a href="../../support/">Support</a> · <a href="../../privacy/">Privacy</a> · <a href="mailto:fogcitywalks@gmail.com">Contact</a></p>
     </div>
     <div class="player" aria-label="Player" role="group">
       <p class="status" id="status" aria-live="polite">Ready when you are</p>

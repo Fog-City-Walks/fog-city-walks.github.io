@@ -1,33 +1,142 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fog City Walks: San Francisco audio walking tours</title><meta name="description" content="Self-guided audio walking tours of San Francisco for iPhone. Stories start as you arrive.">
-<meta name="theme-color" content="#f3ebe8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13171f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#a6d1e6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e2f40" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="./img/icon.png?v=2"><link rel="apple-touch-icon" href="./img/icon.png?v=2">
-<link rel="stylesheet" href="./style.css?v=3"></head><body>
-<header class="top"><a class="brand" href="./"><img src="./img/icon.png?v=2" alt="">Fog City Walks</a><nav><a href="./tours/">Tours</a><a href="./support/">Support</a><a href="./privacy/">Privacy</a></nav></header>
-<main>
-<section class="hero">
-<picture><source srcset="img/bridge-dark.jpg?v=2" media="(prefers-color-scheme: dark)"><img src="img/bridge.jpg?v=2" alt="The Golden Gate Bridge rising out of the fog" width="1290" height="945"></picture>
-<div class="hero-text">
-<h1>Walk San Francisco<br><em>with a storyteller</em></h1>
-<p class="tagline">Self-guided audio tours for iPhone. Put on your headphones, start walking, and each story begins as you arrive.</p>
-<a class="pill" href="https://apps.apple.com/app/id6850020245"><img src="img/icon.png?v=2" alt="">Get it on the App Store</a>
-</div>
-</section>
-<section class="screens" aria-label="App screenshots">
-<figure><img src="img/shot-1-home.jpg?v=2" alt="The list of tours, with a slider for how much time you have" width="650" height="1412" loading="lazy"><figcaption>20 tours across the city</figcaption></figure>
-<figure><img src="img/shot-2-player.jpg" alt="The tour player with the walking route on the map" width="650" height="1412" loading="lazy"><figcaption>Stories start as you arrive</figcaption></figure>
-<figure><img src="img/shot-3-transcript.jpg" alt="A story's transcript with a photo of the stop" width="650" height="1412" loading="lazy"><figcaption>Read along, with a photo of every stop</figcaption></figure>
-</section>
-<section class="section"><h2>A walk that fits your day</h2>
-<div class="grid">
-<div class="card"><b>20</b><h3>Tours, 113 stories</h3><p>Chinatown, the Golden Gate Bridge, the Mission murals, the Castro, Lands End and more.</p></div>
-<div class="card"><b>45′–4 h</b><h3>Pick your time</h3><p>Say how long you have and get the tours that fit, or join two neighborhoods in a Grand Walk.</p></div>
-<div class="card"><b>GPS</b><h3>Hands-free</h3><p>Stories play on their own at each stop, even with your phone in your pocket.</p></div>
-<div class="card"><b>Offline</b><h3>Or from your sofa</h3><p>Audio and photos are in the app. Not in the city? Play any stop from home.</p></div>
-</div>
-<p class="see-all"><a href="tours/">See all 20 tours and their stops →</a></p></section>
-<section class="free"><h2>Start with the Haight, free</h2><p>Painted Ladies &amp; the Haight costs nothing: six stops from Alamo Square to Hippie Hill. One purchase of the SF Tours Pass unlocks every other San Francisco tour. No subscription, no account, no ads. <a href="tours/haight/">See the free tour's stops</a>.</p><div class="cta" style="margin-top:24px"><a class="pill" href="walk/haight/">Walk it in your browser</a></div></section>
-</main>
-<footer><span>Fog City Walks · Audio walking tours of San Francisco</span><nav><a href="./tours/">Tours</a><a href="./support/">Support</a><a href="./privacy/">Privacy</a><a href="mailto:fogcitywalks@gmail.com">Contact</a></nav></footer>
+<link rel="stylesheet" href="./style.css?v=7"><style>
+.hero{position:relative;z-index:2;min-height:clamp(560px,calc(100svh - 128px),700px);display:grid;grid-template-columns:minmax(0,min(470px,37vw)) minmax(0,1fr);column-gap:clamp(24px,3.4vw,52px);grid-template-rows:auto 1fr;pointer-events:none}
+.hero>*{pointer-events:auto}
+.copy,.pick{position:relative;z-index:2}
+.copy{padding-top:clamp(8px,2.4vh,30px)}
+h1{font-size:clamp(50px,5.5vw,82px);line-height:.92}
+.copy p{font-size:19px;line-height:1.4;margin:16px 0 18px;max-width:25em}
+.map{position:relative;grid-column:2;grid-row:1/3;margin:8px 0 28px;border-radius:14px;overflow:hidden;background:var(--bay);isolation:isolate}
+.map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map path:not(.f){fill:none}.map path{stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.map .f{stroke:none}.map .s1{stroke:var(--st);stroke-width:.8}.map .s2{stroke:var(--st2);stroke-width:1.8}.map .z .s1{stroke-width:2.4}.map .z .s2{stroke-width:5}
+.map .c{stroke:var(--case);stroke-width:7}.map .r{stroke:var(--route);stroke-width:3.4}.map .hit{stroke:transparent;stroke-width:24;cursor:pointer}
+.map [data-i]:hover .r{stroke-width:5}.map svg:not(.z) [data-i]:not(.on){opacity:.42}.map svg:not(.z) .c{stroke-width:0}.map svg:not(.z) .on .c{stroke-width:11}.map .on .c{stroke-width:12}.map .on .r{stroke-width:6.5}
+.map .z [data-i]:not(.on){opacity:.35}
+.map text{font:600 14px BC,sans-serif;fill:var(--lab);paint-order:stroke;stroke:var(--case);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.map text.w{fill:var(--wl);stroke:none;font-size:16px}.map text.p{fill:var(--pl)}.map .z .o{display:none}
+.map text.sn{font-size:18px;fill:var(--ink);stroke-width:5px}
+.map .st{display:none}.map .z .on .st{display:block}.map .st circle{fill:var(--route);stroke:var(--case);stroke-width:2.5}.map .st text.n{fill:var(--num);stroke:none;font:700 15px BC,sans-serif;text-anchor:middle}
+.map svg:not(.z) .st text{display:none}
+.map .k{transform:scale(var(--k))}
+.pin{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);padding:0;border:3px solid #fff;border-radius:50%;background:#fff center/cover;box-shadow:0 2px 7px #0c26335c;cursor:pointer;transition:opacity .25s,scale .15s}
+.pin:hover,.pin:focus-visible{scale:1.16;z-index:5}.pin.on{border-color:#c0362c;outline:3px solid #fff;scale:1.2;z-index:4}
+.pin.no{opacity:.38;filter:grayscale(1)}
+.pin span{position:absolute;left:50%;top:calc(100% + 7px);translate:-50% 0;background:#13222c;color:#fff;font:600 15px/1 BC,sans-serif;white-space:nowrap;padding:6px 9px;border-radius:6px;display:none;pointer-events:none}
+.pin:hover span,.pin:focus-visible span{display:block}
+.map.far-in .pin{opacity:0;pointer-events:none;visibility:hidden}
+#hint{position:absolute;left:14px;bottom:12px;margin:0;background:var(--paper);color:var(--ink);font-weight:600;font-size:15px;line-height:1.2;padding:9px 13px;border-radius:8px;pointer-events:none}
+#city{position:absolute;right:12px;top:12px;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--paper);color:var(--ink);font:600 16px B,sans-serif;cursor:pointer;box-shadow:0 2px 10px #0c263340}#city[hidden],#hint[hidden]{display:none}
+.pick{grid-column:1;align-self:end;padding-block:22px 28px}
+.pick label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.pick output{font:700 27px/1 BC,sans-serif}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:#c0362c;border:4px solid #fff;box-shadow:0 2px 6px #0005}
+input[type=range]::-moz-range-thumb{width:23px;height:23px;border-radius:50%;background:#c0362c;border:4px solid #fff;box-shadow:0 2px 6px #0005}
+.card{display:grid;grid-template-columns:148px 1fr;background:var(--paper);border-radius:10px;overflow:hidden;box-shadow:0 10px 28px #0c26332e;min-height:128px}
+.card img{width:100%;height:100%;object-fit:cover}
+.card div{padding:13px 16px;align-self:center}
+.card h3{font-size:26px}.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.meta{color:var(--soft);font-size:15px;margin:5px 0 0}
+.card button{font:600 15px B,sans-serif;color:var(--link);background:none;border:0;padding:8px 0 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+/* how */
+.how{background:var(--land);color:#fff;padding-top:clamp(48px,6vw,88px)}
+.how ol{list-style:none;margin:clamp(26px,3vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.4vw,56px)}
+.how li{display:flex;flex-direction:column}
+.how h3{font-size:clamp(27px,2.7vw,36px)}.how p{margin:10px 0 26px;max-width:25em}
+.ph{margin:auto auto 0;width:min(100%,300px);aspect-ratio:1/1.32;overflow:hidden;border:8px solid #13222c;border-bottom:0;border-radius:42px 42px 0 0;background:#13222c}
+.ph img{border-radius:34px 34px 0 0;width:100%}
+/* price */
+.price{background:var(--sea);padding-block:clamp(48px,6vw,88px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px)}
+.price p{margin:14px 0 22px;max-width:30em;font-size:18px}
+@media(max-width:900px){
+ .hero{display:flex;flex-direction:column;min-height:0}
+ .map{order:1;margin:16px 0 0;aspect-ratio:1/1.02}.map .o{display:none}
+ .pick{order:2;padding-block:12px 24px;background:var(--sea);position:relative}
+ .price{grid-template-columns:1fr}
+ .how ol{grid-template-columns:1fr;gap:34px}.how li{display:grid;grid-template-columns:1fr 128px;gap:18px;align-items:end}.how li>div:first-child{align-self:center}.ph{width:128px;border-width:5px;border-radius:24px 24px 0 0}.ph img{border-radius:19px 19px 0 0}
+}
+@media(max-width:560px){
+ .copy p{font-size:18px;margin:12px 0 14px}
+ .card{grid-template-columns:112px 1fr}
+ .go{padding-inline:16px}
+}
+#osm{position:absolute;left:14px;top:10px;font-size:12px;line-height:1.3;color:var(--ink);background:color-mix(in srgb,var(--paper) 72%,transparent);padding:2px 6px;border-radius:4px;text-decoration:none}#osm:hover{text-decoration:underline}
+.pick{padding-top:14px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:8px}.card .acts button{padding:8px 0}
+.card .acts #play{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 11px;border-radius:20px;background:#c0362c;color:#fff;text-decoration:none;font-variant-numeric:tabular-nums}.card #play:hover{background:#a92c23}#play svg{width:16px;height:16px;fill:currentColor}.card .acts #play{min-width:165px}#play>*{pointer-events:none}
+.how{padding-top:clamp(34px,4vw,56px)}.how h2,.price h2{font-size:clamp(34px,3.8vw,50px)}.how ol{margin-top:22px}.how h3{font-size:clamp(25px,2.1vw,30px)}.how p{margin:6px 0 20px}
+.how .ph{aspect-ratio:1/.98}.price{padding-block:clamp(36px,4.2vw,60px)}
+@media(max-width:560px){#hint{font-size:14px;padding:8px 10px;left:10px}.how .ph{aspect-ratio:1/1.2}}
+.card .acts{padding:0;margin-top:6px;gap:2px 12px;align-self:stretch}.card .acts #play{padding:0 12px 0 10px;gap:6px;font-size:15px}.card .acts #nx{font-size:15px}
+@media(min-width:900px) and (max-height:800px){.hero h1{font-size:clamp(48px,4.7vw,62px)}.hero{min-height:max(560px,calc(100svh - 128px))}}
+.how li:nth-child(3) .ph img{height:100%;object-fit:cover;object-position:bottom}
+</style></head><body>
+<div class="top">
+<header class="in"><a class="brand" href="./"><img src="./img/icon.png?v=2" alt="">Fog City Walks</a><nav><a href="./tours/">All walks</a><a href="./support/">Support</a></nav></header>
+<main class="hero in">
+<div class="copy"><h1>Walk San Francisco with a storyteller</h1><p>Twenty self-guided audio walks for iPhone. Put on your headphones, and each story starts as you arrive.</p>
+<div class="btns"><a class="go" href="https://apps.apple.com/app/id6850020245">Get it on the App Store</a><a class="go alt" href="walk/haight/">Try one in your browser</a></div></div>
+<div class="map" id="map"><svg id="sv" role="img" aria-label="Map of San Francisco with the routes of all 20 walks"></svg><a id="osm" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><div id="pins"></div><p id="hint">Tap a photo to see its route</p><button id="city" hidden>Show the whole map</button></div>
+<div class="pick"><label for="t">How much time do you have?<output id="o" for="t"></output></label><input id="t" type="range" min="45" max="180" step="15" value="120"><div class="card" id="card"></div></div>
+</main></div>
+<audio id="au" src="walk/haight/audio/haight-01-painted-ladies.m4a" preload="none"></audio>
+<section class="how in" id="how"><h2>Your phone stays in your pocket</h2><ol>
+<li><div><h3>Pick a walk</h3><p>Tell the app how long you have and where you want to start.</p></div><div class="ph"><img src="img/shot-1-home.jpg?v=2" alt="The list of walks in the app" width="650" height="1412" loading="lazy"></div></li>
+<li><div><h3>Start walking</h3><p>GPS knows when you reach a stop, and the story begins by itself.</p></div><div class="ph"><img src="img/shot-2-player.jpg?v=2" alt="The player with the route on a map" width="650" height="1412" loading="lazy"></div></li>
+<li><div><h3>Or stay on the sofa</h3><p>Play any stop from home and read along. Audio and photos work offline.</p></div><div class="ph"><img src="img/shot-3-transcript.jpg?v=2" alt="A story’s text with a photo of the stop" width="650" height="1412" loading="lazy"></div></li></ol></section>
+<section class="price in"><div><h2>The Haight is free</h2><p>Six stops from the Painted Ladies to Hippie Hill. The whole walk, not a sample.</p><a class="go" href="walk/haight/">Walk it in your browser</a></div><div><h2>One pass opens the rest</h2><p>Buy the SF Tours Pass once and all the other walks are yours. No subscription, no account, no ads.</p><a class="go" href="https://apps.apple.com/app/id6850020245">Get it on the App Store</a></div></section>
+<footer class="in"><span>Fog City Walks · Audio walking tours of San Francisco</span><nav><a href="./tours/">All walks</a><a href="./support/">Support</a><a href="./privacy/">Privacy</a><a href="mailto:fogcitywalks@gmail.com">Contact</a></nav></footer>
+<script src="walks.js?v=1"></script>
+<script>{
+const D=WALKS;
+const $=i=>document.getElementById(i),T=D.tours,url=t=>`tours/${t.id}/`;
+const time=m=>[Math.floor(m/60)?Math.floor(m/60)+' h':'',m%60?m%60+' min':''].filter(Boolean).join(' ');
+const facts=t=>`${time(t.m)} · ${t.mi} mile${t.mi===1?"":"s"} · ${t.c} stops`;
+const L=[['w',95,330,'Pacific Ocean'],['w',900,150,'San Francisco Bay'],['p',250,655,'Golden Gate Park'],['',300,905,'The Sunset'],['',330,560,'The Richmond']];
+const at=(x,y,h,c='')=>`<g class="${c}" transform="translate(${x} ${y})"><g class="k">${h}</g></g>`;
+const V=$('sv');V.innerHTML=`<path class="f" d="${D.other}" fill="var(--far)" fill-rule="evenodd"/><path class="f" d="${D.city}" fill="var(--city)" fill-rule="evenodd"/><path class="f" d="${D.park}" fill="var(--park)"/><path class="f" d="${D.lake}" fill="var(--bay)"/><path class="s1" d="${D.small}"/><path class="s2" d="${D.big}"/>
+<g id="br" stroke="#c0362c"><path d="M418 268L399 24" stroke-width="5"/><path d="M405 225h20M397 120h20" stroke-width="6"/></g>`
++L.map(l=>at(l[1],l[2],`<text class="${l[0]}">${l[3]}</text>`,'o')).join('')
++T.map((t,i)=>`<g data-i="${i}"><path class="c" d="${t.d}"/><path class="r" d="${t.d}"/>${t.p.map((p,k)=>at(p[0],p[1],`<circle r="12"/><text class="n" y="5">${k+1}</text>`,'st')).join('')}<g class="nm"></g><path class="hit" d="${t.d}"><title>${t.n}</title></path></g>`).join('');
+let vb=null,zoom=false,raf=0;
+const box=()=>{const r=$('map').getBoundingClientRect(),a=r.width/r.height;let x0=50,y0=20,x1=1205,y1=850;
+ if(zoom){const p=T[cur].d.slice(1).split('L').map(q=>q.split(' ').map(Number)),X=p.map(q=>q[0]),Y=p.map(q=>q[1]);x0=Math.min(...X);x1=Math.max(...X);y0=Math.min(...Y);y1=Math.max(...Y);const m=Math.max(x1-x0,y1-y0,60)*.3;x0-=m*1.25;x1+=m*1.4;y0-=m;y1+=m}
+ let w=x1-x0,h=y1-y0,cx=(x0+x1)/2,cy=(y0+y1)/2;if(w/h<a)w=h*a;else h=w/a;if(!zoom)cy=Math.max(cy,h/2-15);return[cx-w/2,cy-h/2,w,h]};
+$('pins').innerHTML=T.map((t,i)=>`<button class="pin" data-p="${i}" aria-label="${t.n}, ${facts(t)}" style="background-image:url(img/pins/${t.id}.jpg)"><span>${t.n}</span></button>`).join('');
+const N=[...document.querySelectorAll('.pin')];
+function pins(){const m=$('map'),W=m.clientWidth,H=m.clientHeight,s=W<480?35:W<700?46:52,k=W/vb[2];m.style.setProperty('--s',s+'px');
+ const A=T.map(t=>{const p=t.p[t.p.length>>1];return[(p[0]-vb[0])*k,(p[1]-vb[1])*k]}),P=A.map(a=>[...a]);
+ for(let n=0;n<400;n++){for(let i=0;i<20;i++){for(let j=i+1;j<20;j++){let x=P[j][0]-P[i][0],y=P[j][1]-P[i][1],d=Math.hypot(x,y)||1,o=s*1.1-d;if(o>0){x*=o/d/2;y*=o/d/2;P[i][0]-=x;P[i][1]-=y;P[j][0]+=x;P[j][1]+=y}}}
+  P.forEach((p,i)=>{p[0]+=(A[i][0]-p[0])*.02;p[1]+=(A[i][1]-p[1])*.02;p[0]=Math.min(W-s*.7,Math.max(s*.7,p[0]));p[1]=Math.min(H-s*.7,Math.max(s*.7,p[1]))})}
+ N.forEach((e,i)=>{e.style.left=P[i][0]+'px';e.style.top=P[i][1]+'px';const l=e.firstChild,w=T[i].n.length*7.4+18,x=P[i][0];l.style.marginLeft=(x+w/2>W-6?W-6-x-w/2:x-w/2<6?6-x+w/2:0)+'px'})}
+const put=b=>{vb=b;V.setAttribute('viewBox',b.join(' '));V.style.setProperty('--k',b[2]/$('map').clientWidth)};
+function names(){V.querySelectorAll('.nm').forEach(n=>n.innerHTML='');if(!zoom)return;const k=vb[2]/$('map').clientWidth,t=T[cur],B=t.p.map(p=>[p[0]-14*k,p[1]-14*k,p[0]+14*k,p[1]+14*k]),hit=b=>B.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1])||b[0]<vb[0]+6*k||b[2]>vb[0]+vb[2]-6*k;
+ let h='';t.p.map((p,i)=>i).sort((a,b)=>t.sn[b].length-t.sn[a].length).forEach(i=>{const p=t.p[i],w=t.sn[i].length*7.4*k;for(const [dx,dy,an]of[[18,6,'start'],[-18,6,'end'],[0,-20,'middle'],[0,32,'middle'],[-14,-20,'start'],[-14,32,'start'],[14,-20,'end'],[14,32,'end']]){const x=p[0]+dx*k,y=p[1]+dy*k,l=an==='start'?x:an==='end'?x-w:x-w/2,b=[l,y-16*k,l+w,y+5*k];if(hit(b))continue;B.push(b);h+=at(x,y,`<text class="sn" text-anchor="${an}"></text>`,'x"data-s="'+i);break}});
+ const n=V.querySelector(`[data-i="${cur}"] .nm`);n.innerHTML=h;n.querySelectorAll('[data-s]').forEach(e=>e.querySelector('text').textContent=t.sn[e.dataset.s])}
+function fly(z){zoom=z;$('city').hidden=!z;V.classList.toggle('z',z);$('map').classList.toggle('far-in',z);$('hint').hidden=z;cancelAnimationFrame(raf);names0();const a=vb||box(),b=box(),t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches||!vb?0:650;
+ const step=n=>{const u=D?Math.min(1,(n-t0)/D):1,e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;put(a.map((v,i)=>v+(b[i]-v)*e));if(u<1)raf=requestAnimationFrame(step);else{names();if(!zoom)pins()}};D?raf=requestAnimationFrame(step):step(0)}
+const names0=()=>V.querySelectorAll('.nm').forEach(n=>n.innerHTML='');
+var cur=0;const A=$('au'),mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+// Only the words and the icon's shape change: replacing the elements mid-click would lose the click.
+const set=(e,k,v)=>{if(e.getAttribute?.(k)!==v)e.setAttribute(k,v)};
+const ic=()=>{const b=$('play');if(!b)return;if(!b.firstChild)b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span>';
+ set(b.querySelector('path'),'d',A.paused?'M6 3l16 9-16 9z':'M5 4h5v16H5zM14 4h5v16h-5z');
+ const w=A.paused?(A.currentTime>0&&!A.ended?'Keep listening':'Hear the first stop'):'Pause, '+mm(A.currentTime),t=b.lastChild;if(t.textContent!==w)t.textContent=w};A.onplay=A.onpause=A.onended=A.ontimeupdate=ic;const G=[...V.querySelectorAll('g[data-i]')];
+const fits=()=>T.map((t,i)=>i).filter(i=>T[i].m<=+$('t').value);
+function show(i){cur=i;const t=T[i];G.forEach((g,k)=>g.classList.toggle('on',k===i));N.forEach((g,k)=>g.classList.toggle('on',k===i));V.append(G[i]);
+ $('card').innerHTML=`<img src="img/tours/${t.id}.jpg" alt=""><div><h3><a href="${url(t)}">${t.n}</a></h3><p class="meta">${facts(t)}${t.free?' · Free':''}</p><div class="acts">${t.free?`<button id="play"></button>`:""}<button id="nx">Show me another</button></div></div>`;if(t.free){$("play").onclick=()=>A.paused?A.play():A.pause();ic()}else A.pause();
+ $('nx').onclick=()=>{const f=fits();show(f[(f.indexOf(cur)+1)%f.length]);fly(true);$('nx').focus()}}
+function slide(){const f=fits();$('o').textContent=`${time(+$('t').value)}: ${f.length===20?'all 20 walks':f.length===1?'1 walk':f.length+' walks'}`;$('t').setAttribute('aria-valuetext',$('o').textContent);N.forEach((g,k)=>g.classList.toggle('no',!f.includes(k)));if(!f.includes(cur))show(f[0])}
+const pick=i=>{if(T[i].m>+$('t').value)$('t').value=T[i].m;show(i);slide();fly(true)};N.forEach((e,i)=>e.onclick=()=>pick(i));G.forEach(g=>g.querySelector('.hit').addEventListener('click',()=>pick(+g.dataset.i)));
+$('t').addEventListener('input',()=>{slide();if(zoom)fly(false)});$('city').onclick=()=>fly(false);show(0);slide();fly(false);new ResizeObserver(()=>{cancelAnimationFrame(raf);put(box());names();if(!zoom)pins()}).observe($('map'));
+if(location.hash==='#z')fly(true);
+
+}</script>
 </body></html>

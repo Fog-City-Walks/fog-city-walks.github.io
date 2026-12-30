@@ -122,8 +122,9 @@ function status() {
 function render() {
   document.body.dataset.state = !walk.started ? 'ready' : walk.complete ? 'done' : 'walking';
   $('intro').hidden = walk.started;
-  if (walk.complete && $('outro').hidden) { map?.overview(); $('recentre').hidden = true; }
+  const finished = walk.complete && $('outro').hidden;
   $('outro').hidden = !walk.complete;
+  if (finished) { map?.overview(); $('recentre').hidden = true; }
   show(walk.current ?? shown ?? { kind: 'intro', narration: tour.intro });
   const live = walk.started && !walk.complete;
   document.body.classList.toggle('playing', live && !walk.paused);

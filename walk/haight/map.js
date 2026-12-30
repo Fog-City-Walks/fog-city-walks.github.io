@@ -9,8 +9,8 @@ const line = points => ({ type: 'Feature', properties: {}, geometry: { type: 'Li
 
 // The site's palette on OpenFreeMap's plain styles.
 const COLOURS = {
-  light: { land: '#efe7e2', park: '#d5dfc8', building: '#ded3cc', red: '#b83328', halo: '#fffdfb' },
-  dark: { land: '#171c26', park: '#1d2c2a', building: '#2b3345', road: '#2c3548', label: '#a9b0bd', red: '#ec6a54', halo: '#13171f' },
+  light: { land: '#fdfaf3', park: '#c3dca6', building: '#ece5d6', red: '#c0362c', halo: '#ffffff' },
+  dark: { land: '#214e63', park: '#2b6656', building: '#285a71', road: '#3d7089', label: '#b9ccd5', red: '#ff8a76', halo: '#123444' },
 };
 
 export class WalkMap {
@@ -27,6 +27,9 @@ export class WalkMap {
       attributionControl: { compact: true }, maxPitch: 65, minZoom: 11,
     });
     this.map.on('style.load', () => { this.loaded = true; this.decorate(); });
+    this.map.on('resize', () => {
+      if (!walk.started) this.map.fitBounds(bounds, { padding: this.margins(), animate: false });
+    });
     this.map.on('error', e => { if (!this.loaded) onFail(); else console.warn(e.error?.message ?? e); });
     dark.addEventListener('change', () => this.map.setStyle(this.styleURL(), { diff: false }));
     // Moving the map by hand stops the camera; it takes over again on request.
@@ -50,11 +53,10 @@ export class WalkMap {
     this.walker = new maplibre.Marker({ element: walker }).setLngLat(lngLat(walk.position)).addTo(this.map);
   }
 
-  /** Room for the start and finish text over the lower part of the map. */
+  /** Room around the whole route, so the end pins and the map's credit line stay clear. */
   margins() {
     const { width, height } = document.querySelector('.stage').getBoundingClientRect();
-    const side = Math.min(48, width / 10);
-    return { top: side, left: side, right: side, bottom: Math.max(side, height * (height > 400 ? 0.55 : 0.1)) };
+    return Math.max(28, Math.min(80, width / 10, height / 7));
   }
 
   styleURL() { return `https://tiles.openfreemap.org/styles/${dark.matches ? 'dark' : 'positron'}`; }
@@ -109,7 +111,7 @@ export class WalkMap {
 
   overview() {
     this.follow(false);
-    this.map.resize(); // the finish screen gives the map more room
+    this.map.resize(); // the finish gives the map more room on a phone
     this.map.fitBounds(this.bounds, { padding: this.margins(), pitch: 0, bearing: 0, animate: !still.matches });
   }
 
