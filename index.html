@@ -91,6 +91,8 @@ input[type=range]::-moz-range-thumb{width:23px;height:23px;border-radius:50%;bac
 .price{gap:clamp(14px,2.4vw,34px)}.price>div{display:flex;flex-direction:column;align-items:flex-start;background:var(--paper);border-radius:12px;padding:clamp(20px,2.6vw,36px);box-shadow:0 10px 28px #0c26331f}
 .price h2{font-size:clamp(32px,3.2vw,44px)}.price p{margin:10px 0 0}
 @media(max-width:560px){.copy p,.how p,.price p{text-wrap:pretty}.price{padding-block:20px}.price>div{padding:18px 16px}.price p{margin:8px 0 0}}
+/* Side by side, each text is centered over its phone. */
+@media(min-width:901px){.how{text-align:center}.how p{margin-inline:auto}.how .ph{aspect-ratio:1/.955}}
 .how li:nth-child(3) .ph img{height:100%;object-fit:cover;object-position:bottom}
 </style></head><body>
 <div class="top">
@@ -103,9 +105,9 @@ input[type=range]::-moz-range-thumb{width:23px;height:23px;border-radius:50%;bac
 </main></div>
 <audio id="au" src="walk/haight/audio/haight-01-painted-ladies.m4a" preload="none"></audio>
 <section class="how in" id="how"><h2>Your phone stays in your pocket</h2><ol>
-<li><div><h3>Pick a walk</h3><p>Tell the app how long you have and where you want to start.</p></div><div class="ph"><img src="img/shot-1-home.jpg?v=2" alt="The list of walks in the app" width="650" height="1412" loading="lazy"></div></li>
-<li><div><h3>Start walking</h3><p>GPS knows when you reach a stop, and the story begins by itself.</p></div><div class="ph"><img src="img/shot-2-player.jpg?v=2" alt="The player with the route on a map" width="650" height="1412" loading="lazy"></div></li>
-<li><div><h3>Or stay on the sofa</h3><p>Play any stop from home and read along. Audio and photos work offline.</p></div><div class="ph"><img src="img/shot-3-transcript.jpg?v=2" alt="A story’s text with a photo of the stop" width="650" height="1412" loading="lazy"></div></li></ol></section>
+<li><div><h3>Pick a walk</h3><p>Tell the app how long you have and where you want to start.</p></div><div class="ph"><img src="img/shot-1-home.jpg?v=3" alt="The list of walks in the app" width="900" height="1957" loading="lazy"></div></li>
+<li><div><h3>Start walking</h3><p>GPS knows when you reach a stop, and the story begins by itself.</p></div><div class="ph"><img src="img/shot-2-player.jpg?v=3" alt="The player with the route on a map" width="900" height="1957" loading="lazy"></div></li>
+<li><div><h3>Or stay on the sofa</h3><p>Play any stop from home and read along. Audio and photos work offline.</p></div><div class="ph"><img src="img/shot-3-transcript.jpg?v=3" alt="A story’s text with a photo of the stop" width="900" height="1957" loading="lazy"></div></li></ol></section>
 <section class="price in"><div><h2>The Haight is free</h2><p>Six stops from the Painted Ladies to Hippie Hill. The whole walk, not a sample.</p></div><div><h2>One pass opens the rest</h2><p>The SF Tours Pass is <span class="cost">$9.99</span>, paid once, and all the other walks are yours. No subscription, no account, no ads.</p></div></section>
 <footer class="in"><span>Fog City Walks · Audio walking tours of San Francisco</span><nav><a href="./tours/">All walks</a><a href="./support/">Support</a><a href="./privacy/">Privacy</a><a href="mailto:fogcitywalks@gmail.com">Contact</a></nav></footer>
 <script src="./price.js?v=1" defer></script>
